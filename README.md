@@ -501,29 +501,33 @@ The finding is documented as an unresolved network observation. It is not treate
 ```text
 Bincom-Network-Security-Lab/
 │
-├── README.md
-├── NETWORK SECURITY ONBOARDING REPORT.pdf
+├── screenshots/
 │
 ├── stage1/
-│   ├── os_detection.txt
-│   ├── service_version_scan.txt
 │   ├── detailed_enumeration.txt
-│   └── full_tcp_scan.txt
+│   ├── full_tcp_scan.txt
+│   ├── os_detection.txt
+│   └── service_version_scan.txt
 │
 ├── stage2/
 │   ├── azure_traffic.pcap
-│   └── post_hardening_scan.txt
+│   └── post-hardening_scan.txt
 │
-└── stage3/
-    ├── evidence_notes.md
-    ├── harden_ufw.sh
-    ├── service_version_scan.txt
-    ├── nmap_before_ufw.txt
-    ├── nmap_after_ufw.txt
-    │
-    └── http-auth-lab/
-        ├── http_plaintext.pcap
-        └── https_encrypted.pcap
+├── stage3/
+│   ├── http-auth-lab/
+│   │   ├── http_plaintext.pcap
+│   │   └── https_encrypted.pcap
+│   │
+│   ├── evidence_notes.md
+│   ├── harden_ufw.sh
+│   ├── nmap_after_ufw.txt
+│   ├── nmap_before_ufw.txt
+│   ├── service_version_scan.txt
+│   └── ssh_rate_limit_evidence.txt
+│
+├── NETWORK SECURITY ONBOARDING REPORT.pdf
+├── README.md
+└── Running services
 ```
 
 # 🏁 Conclusion
