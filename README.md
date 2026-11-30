@@ -414,5 +414,4 @@ The three stages demonstrated the process of identifying network exposure, exami
 
 The investigation into port 587 also demonstrated the importance of verifying scan results against server-side and cloud-network evidence. Although the source of the externally observed response could not be identified, the investigation steps and limitations were documented for further review.
 
-**📝 Assessment:** Network Security Fundamentals – Port Scanning, Packet Capture and Host Firewall Hardening  
-**🧪 Environment:** Kali Linux and Azure-hosted Ubuntu Server 24.04.5 LTS
+
