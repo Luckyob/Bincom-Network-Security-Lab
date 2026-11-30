@@ -1,0 +1,9 @@
+# Nmap 7.94SVN scan initiated Thu Nov 26 23:28:40 2026 as: nmap -sS -Pn -p 8000 -oN /home/luckysamuel/nmap_after_ufw.txt [LAB_HOST]
+Nmap scan report for [LAB_HOST]
+Host is up (0.000031s latency).
+
+PORT     STATE    SERVICE
+8000/tcp filtered http-alt
+MAC Address: [REDACTED_MAC] (Unknown)
+
+# Nmap done at Thu Nov 26 23:28:53 2026 -- 1 IP address (1 host up) scanned in 13.27 seconds
