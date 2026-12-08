@@ -1,0 +1,14 @@
+01:34:17.864829 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [S], seq 1230162622, win 65495, options [mss 65495,sackOK,TS val 3554927635 ecr 0,nop,wscale 7], length 0
+01:34:17.864840 IP 127.0.0.1.8443 > 127.0.0.1.55000: Flags [S.], seq 3329942108, ack 1230162623, win 65483, options [mss 65495,sackOK,TS val 706814791 ecr 3554927635,nop,wscale 7], length 0
+01:34:17.864849 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [.], ack 1, win 512, options [nop,nop,TS val 3554927635 ecr 706814791], length 0
+01:34:17.866399 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [P.], seq 1:518, ack 1, win 512, options [nop,nop,TS val 3554927636 ecr 706814791], length 517
+01:34:17.866417 IP 127.0.0.1.8443 > 127.0.0.1.55000: Flags [.], ack 518, win 508, options [nop,nop,TS val 706814792 ecr 3554927636], length 0
+01:34:17.868130 IP 127.0.0.1.8443 > 127.0.0.1.55000: Flags [P.], seq 1:1338, ack 518, win 512, options [nop,nop,TS val 706814794 ecr 3554927636], length 1337
+01:34:17.868144 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [.], ack 1338, win 586, options [nop,nop,TS val 3554927638 ecr 706814794], length 0
+01:34:17.868837 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [P.], seq 518:598, ack 1338, win 586, options [nop,nop,TS val 3554927639 ecr 706814794], length 80
+01:34:17.868933 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [P.], seq 598:814, ack 1338, win 586, options [nop,nop,TS val 3554927639 ecr 706814794], length 216
+01:34:17.868974 IP 127.0.0.1.8443 > 127.0.0.1.55000: Flags [P.], seq 1338:1593, ack 814, win 510, options [nop,nop,TS val 706814795 ecr 3554927639], length 255
+01:34:17.869495 IP 127.0.0.1.8443 > 127.0.0.1.55000: Flags [FP.], seq 1593:2018, ack 814, win 512, options [nop,nop,TS val 706814795 ecr 3554927639], length 425
+01:34:17.869596 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [.], ack 2019, win 591, options [nop,nop,TS val 3554927640 ecr 706814795], length 0
+01:34:17.869634 IP 127.0.0.1.55000 > 127.0.0.1.8443: Flags [P.], seq 814:838, ack 2019, win 591, options [nop,nop,TS val 3554927640 ecr 706814795], length 24
+01:34:17.869642 IP 127.0.0.1.8443 > 127.0.0.1.55000: Flags [R], seq 3329944127, win 0, length 0
