@@ -1,0 +1,9 @@
+# Nmap 7.99 scan initiated Tue Dec  8 02:00:34 2026 as: /usr/lib/nmap/nmap --reason -p 22,587 -oN stage3/port587_hotspot_test.txt 74.152.48.61
+Nmap scan report for 74.152.48.61
+Host is up, received reset ttl 255 (0.027s latency).
+
+PORT    STATE SERVICE    REASON
+22/tcp  open  ssh        syn-ack ttl 64
+587/tcp open  submission syn-ack ttl 64
+
+# Nmap done at Tue Dec  8 02:00:35 2026 -- 1 IP address (1 host up) scanned in 1.06 seconds
