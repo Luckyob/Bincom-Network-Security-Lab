@@ -1,0 +1,47 @@
+01:04:42.983456 IP 127.0.0.1.60874 > 127.0.0.1.8081: Flags [S], seq 3402311330, win 65495, options [mss 65495,sackOK,TS val 1576289020 ecr 0,nop,wscale 7], length 0
+E..<d.@.@..3..............&..........0.........
+].B.........
+01:04:42.983464 IP 127.0.0.1.8081 > 127.0.0.1.60874: Flags [S.], seq 2836127635, ack 3402311331, win 65483, options [mss 65495,sackOK,TS val 1652456959 ecr 1576289020,nop,wscale 7], length 0
+E..<..@.@.<...................&......0.........
+b~}.].B.....
+01:04:42.983472 IP 127.0.0.1.60874 > 127.0.0.1.8081: Flags [.], ack 1, win 512, options [nop,nop,TS val 1576289020 ecr 1652456959], length 0
+E..4d.@.@..:..............&..........(.....
+].B.b~}.
+01:04:42.983557 IP 127.0.0.1.60874 > 127.0.0.1.8081: Flags [P.], seq 1:195, ack 1, win 512, options [nop,nop,TS val 1576289020 ecr 1652456959], length 194
+E...d.@.@..w..............&................
+].B.b~}.POST /login HTTP/1.1
+Host: 127.0.0.1:8081
+User-Agent: curl/8.5.0
+Accept: */*
+Content-Length: 42
+Content-Type: application/x-www-form-urlencoded
+
+username=labuser&password=FakePassword456!
+01:04:42.983563 IP 127.0.0.1.8081 > 127.0.0.1.60874: Flags [.], ack 195, win 511, options [nop,nop,TS val 1652456960 ecr 1576289020], length 0
+E..4..@.@.....................'e.....(.....
+b~~.].B.
+01:04:42.984002 IP 127.0.0.1.8081 > 127.0.0.1.60874: Flags [P.], seq 1:93, ack 195, win 512, options [nop,nop,TS val 1652456960 ecr 1576289020], length 92
+E.....@.@.....................'e...........
+b~~.].B.HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Fri, 27 Nov 2026 00:04:42 GMT
+
+
+01:04:42.984017 IP 127.0.0.1.60874 > 127.0.0.1.8081: Flags [.], ack 93, win 512, options [nop,nop,TS val 1576289021 ecr 1652456960], length 0
+E..4d.@.@..8..............'e.........(.....
+].B.b~~.
+01:04:42.984034 IP 127.0.0.1.8081 > 127.0.0.1.60874: Flags [P.], seq 93:127, ack 195, win 512, options [nop,nop,TS val 1652456960 ecr 1576289021], length 34
+E..V..@.@.....................'e.....J.....
+b~~.].B.Login received. Lab test complete.
+01:04:42.984038 IP 127.0.0.1.60874 > 127.0.0.1.8081: Flags [.], ack 127, win 512, options [nop,nop,TS val 1576289021 ecr 1652456960], length 0
+E..4d.@.@..7..............'e.........(.....
+].B.b~~.
+01:04:42.984077 IP 127.0.0.1.8081 > 127.0.0.1.60874: Flags [F.], seq 127, ack 195, win 512, options [nop,nop,TS val 1652456960 ecr 1576289021], length 0
+E..4..@.@.....................'e.....(.....
+b~~.].B.
+01:04:42.984101 IP 127.0.0.1.60874 > 127.0.0.1.8081: Flags [F.], seq 195, ack 128, win 512, options [nop,nop,TS val 1576289021 ecr 1652456960], length 0
+E..4d.@.@..6..............'e.........(.....
+].B.b~~.
+01:04:42.984113 IP 127.0.0.1.8081 > 127.0.0.1.60874: Flags [.], ack 196, win 512, options [nop,nop,TS val 1652456960 ecr 1576289021], length 0
+E..4..@.@.....................'f.....(.....
+b~~.].B.
