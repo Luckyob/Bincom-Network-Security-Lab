@@ -1,502 +1,396 @@
 # 🛡️ Network Security Fundamentals: Port Scanning, Packet Capture and Host Firewall Hardening
 
+![Platform](https://img.shields.io/badge/Platform-Azure-0078D4)
+![Target](https://img.shields.io/badge/Target-Ubuntu%2024.04.5%20LTS-E95420)
+![Workstation](https://img.shields.io/badge/Workstation-Kali%20Linux-557C94)
+![Assessment](https://img.shields.io/badge/Assessment-Authorized%20Lab-2EA44F)
+
+A controlled and authorized network security assessment of an Azure-hosted Ubuntu server, carried out as part of the **Bincom Cybersecurity Internship** onboarding activities.
+
+---
+
+## 📑 Table of Contents
+
+- [Project Overview](#-project-overview)
+- [Objectives](#-objectives)
+- [Assessment Environment](#-assessment-environment)
+- [Stage 1: Network Reconnaissance and Service Enumeration](#-stage-1-network-reconnaissance-and-service-enumeration)
+- [Stage 2: Packet Capture and Protocol Analysis](#-stage-2-packet-capture-and-protocol-analysis)
+- [Stage 3: Firewall Hardening, Validation and Investigation](#-stage-3-firewall-hardening-validation-and-investigation)
+- [Repository Structure](#-repository-structure)
+- [Conclusion](#-conclusion)
+
+---
+
 ## 📌 Project Overview
 
-This project documents a controlled and authorized network security assessment carried out as part of the Bincom Cybersecurity Internship onboarding activities.
+The assessment focused on network reconnaissance, service enumeration, packet capture and protocol analysis, host-based firewall configuration, and security validation.
 
-The assessment focused on network reconnaissance, service enumeration, packet capture and protocol analysis, host-based firewall configuration, and security validation on an Azure-hosted Ubuntu server.
+Kali Linux was used as the testing workstation, and an Azure-hosted Ubuntu Server 24.04.5 LTS was the target environment.
 
-The practical work was performed using Kali Linux as the testing workstation and an Azure-hosted Ubuntu Server 24.04.5 LTS as the target environment.
+## 🎯 Objectives
 
-### 🎯 Objectives
-
-- 🔍 Identify exposed network ports and running services.
-- 🗺️ Perform network reconnaissance and service enumeration using Nmap.
-- 📦 Capture and analyse network traffic using tcpdump and Wireshark.
-- 🔓 Examine the differences between plaintext HTTP and encrypted HTTPS traffic.
-- 🧱 Configure and verify UFW on the Azure Ubuntu server.
-- 🔐 Implement SSH rate limiting and restrict SSH access through Azure Network Security Groups.
-- 🧪 Validate firewall behaviour using a controlled network namespace.
-- 🕵️ Investigate an externally reported open TCP port 587.
-- 📝 Document findings, configurations, test results and supporting evidence.
+- Identify externally accessible network ports and locally running services.
+- Perform network reconnaissance and service enumeration using Nmap.
+- Capture and analyse network traffic using tcpdump and Wireshark.
+- Examine the differences between plaintext HTTP and encrypted HTTPS traffic.
+- Configure and verify UFW on the Azure Ubuntu server.
+- Implement SSH rate limiting and restrict SSH access through Azure Network Security Groups.
+- Validate firewall behaviour using a controlled network namespace.
+- Investigate an externally reported open TCP port 587.
+- Document findings, configurations, test results and supporting evidence.
 
 ## 🧪 Assessment Environment
 
 | Component | Details |
 |---|---|
-| 💻 Testing workstation | Kali Linux |
-| ☁️ Target environment | Azure Virtual Machine |
-| 🐧 Target operating system | Ubuntu Server 24.04.5 LTS |
-| 🗺️ Network scanning | Nmap |
-| 📦 Packet capture | tcpdump |
-| 🦈 Packet analysis | Wireshark 4.6.6 |
-| 🧱 Host firewall | UFW |
-| 🛡️ Network security | Azure Network Security Group (NSG) |
-| 🧰 Additional tools | Docker CLI, iptables, curl |
-| ✅ Assessment type | Controlled and authorized lab assessment |
+| Testing workstation | Kali Linux |
+| Target environment | Azure Virtual Machine |
+| Target operating system | Ubuntu Server 24.04.5 LTS |
+| Network scanning | Nmap |
+| Packet capture | tcpdump |
+| Packet analysis | Wireshark 4.6.6 |
+| Host firewall | UFW |
+| Network security | Azure Network Security Group (NSG) |
+| Additional tools | Docker CLI, iptables, curl |
+| Assessment type | Controlled and authorized lab assessment |
 
 ---
 
-# 🔍 Stage 1: Network Reconnaissance and Service Enumeration
+## 🔍 Stage 1: Network Reconnaissance and Service Enumeration
 
-## 🎯 1.1 Objective
+### 1.1 Objective
 
-The first stage involved identifying externally visible network services and determining which TCP ports were accessible on the Azure-hosted Ubuntu server.
+Identify externally visible network services and determine which TCP ports were accessible on the server. Nmap was used for TCP port scanning, service detection and operating system identification.
 
-Nmap was used to perform TCP port scanning, service detection and operating system identification.
-
-## 🗺️ 1.2 Network Scanning
-
-The following scans were performed:
-
-**Full TCP SYN scan**
+### 1.2 Network Scanning
 
 ```bash
+# Full TCP SYN scan
 sudo nmap -sS -Pn -p- <TARGET_IP>
-```
 
-**Service and version detection**
-
-```bash
+# Service and version detection
 sudo nmap -sV -sC -Pn <TARGET_IP>
-```
 
-**Operating system detection**
-
-```bash
+# Operating system detection
 sudo nmap -O -Pn <TARGET_IP>
-```
 
-**Aggressive scan**
-
-```bash
+# Aggressive scan
 sudo nmap -A -Pn <TARGET_IP>
 ```
 
 The scan results were saved as text files for documentation and verification.
 
-## 🔑 1.3 Reconnaissance Findings
+### 1.3 Reconnaissance Findings
 
-The full TCP scan identified two externally reported open ports:
+The initial full TCP scan reported two open ports and 65,533 filtered ports.
 
-| Port | Service Label | Observation |
+| Port | Nmap service label | Observation |
 |---|---|---|
-| 22/tcp | 🔐 SSH | 🟢 Open |
-| 587/tcp | 📧 Submission | 🟢 Reported open by Nmap |
+| 22/tcp | SSH | Open |
+| 587/tcp | Submission | Reported open by Nmap |
 
-Port 22 was identified as SSH, running OpenSSH 9.6p1 Ubuntu 3ubuntu13.20.
+- Port 22 was identified as SSH, running `OpenSSH 9.6p1 Ubuntu 3ubuntu13.20`.
+- Port 587 was labelled `submission`. However, further identification attempts did not establish an SMTP connection or confirm a running SMTP service.
 
-Port 587 was labelled `submission` by Nmap. However, further service identification attempts could not establish an SMTP connection or confirm a running SMTP service.
+> **Note:** The later before-and-after firewall scans targeted ports 22, 80, 3389 and 587 only. They were not full-range TCP scans.
 
-The full TCP scan also reported 65,533 filtered ports.
-
-## ✅ 1.4 Server-Side Service Verification
-
-The server's local listening services were checked using:
+### 1.4 Server-Side Service Verification
 
 ```bash
 sudo ss -lntp
 ```
 
-The command identified local listeners associated with:
+The December 8, 2026 service snapshot identified:
 
-- 🔐 SSH on TCP port 22.
-- 🌍 Apache HTTP on TCP port 80.
-- 🖥️ XRDP on TCP port 3389.
+- SSH listening on TCP port 22.
+- Apache listening on TCP port 80.
+- XRDP listening on TCP port 3389.
+- CUPS listening on localhost port 631.
+- No local listener on TCP port 587.
 
-No local listener was identified on TCP port 587. 🚫
+An externally reported open port therefore does not automatically establish that an application is listening locally on the server.
 
-This comparison was important because an externally reported open port does not automatically establish that a corresponding application is listening locally on the server.
+The later snapshot also recorded Docker and containerd as running services. The container listing showed a DVWA container in an **exited** state.
 
-## 🏁 1.5 Stage 1 Outcome
+### 1.5 Outcome
 
-The reconnaissance stage established the externally visible port information and identified services listening locally on the Ubuntu server.
+This stage established a baseline of externally visible ports and locally listening services for the following stages.
 
-The results also provided a baseline for the subsequent packet capture, firewall configuration and network investigation stages.
-
-**📂 Evidence:** `stage1/`
+📂 **Evidence:** [`stage1/`](stage1/)
 
 ---
 
-# 📡 Stage 2: Packet Capture and Protocol Analysis
+## 📡 Stage 2: Packet Capture and Protocol Analysis
 
-## 🎯 2.1 Objective
+### 2.1 Objective
 
-The second stage focused on capturing and analysing network traffic to understand TCP communication, SSH session establishment and the security differences between plaintext HTTP and encrypted HTTPS traffic.
+Capture and analyse traffic to understand TCP communication, SSH session establishment and the security differences between HTTP and HTTPS. Packets were captured with tcpdump and inspected in Wireshark.
 
-The assessment used tcpdump to capture packets and Wireshark to inspect the resulting PCAP files.
-
-## 🔐 2.2 SSH Traffic Capture
-
-SSH traffic between the testing workstation and the Azure Ubuntu server was captured using:
+### 2.2 SSH Traffic Capture
 
 ```bash
 sudo tcpdump -i any -nn 'host <TARGET_IP> and (tcp port 22 or tcp port 587)' -w azure_traffic.pcap
 ```
 
-The resulting capture was opened in Wireshark.
-
-The display filter used for SSH analysis was:
+Wireshark display filter:
 
 ```text
 tcp.port == 22
 ```
 
-The packet capture contained 109 packets and four SSH sessions.
+The capture contained **109 packets** and **four SSH sessions**, showing:
 
-The analysis identified:
+- TCP three-way handshake activity.
+- SSH version exchange.
+- SSH key exchange activity.
+- Encrypted SSH traffic.
+- TCP acknowledgements and retransmissions.
+- Connection termination using FIN/ACK packets.
 
-- 🤝 TCP three-way handshake activity.
-- 🏷️ SSH version exchange.
-- 🔑 SSH key exchange activity.
-- 🔒 Encrypted SSH traffic.
-- 📨 TCP acknowledgements and retransmissions.
-- 🔚 Connection termination using FIN/ACK packets.
+| Host | SSH version banner |
+|---|---|
+| Kali workstation | `OpenSSH 10.3p1 Debian-5` |
+| Ubuntu server | `OpenSSH 9.6p1 Ubuntu-3ubuntu13.20` |
 
-The SSH version banners identified OpenSSH 10.3p1 Debian-5 on the Kali testing workstation and OpenSSH 9.6p1 Ubuntu-3ubuntu13.20 on the Ubuntu server.
+### 2.3 HTTP Plaintext Authentication Test
 
-The capture demonstrated the establishment and communication of SSH sessions, including the transition to encrypted SSH traffic.
+A temporary HTTP service was hosted on `127.0.0.1:8081`, and a simulated login request was captured with tcpdump.
 
-## 🔓 2.3 HTTP Plaintext Authentication Test
+- **Capture file:** `http_plaintext.pcap`
+- **Wireshark filter:** `http`
 
-A controlled local HTTP authentication test was conducted to demonstrate the exposure of application data transmitted without transport encryption.
+The HTTP form data, including the simulated login values, was readable in plaintext. This illustrates the risk of transmitting authentication information over unencrypted HTTP.
 
-A temporary HTTP service was hosted on:
+### 2.4 HTTPS Encrypted Authentication Test
 
-```text
-127.0.0.1:8081
-```
+A temporary HTTPS service was hosted on `127.0.0.1:8443` using a self-signed certificate, and a simulated login request was captured.
 
-A simulated login request was submitted while tcpdump captured the traffic.
+- **Capture file:** `https_encrypted.pcap`
 
-The resulting capture was saved as:
+TLS communication was visible, but unlike the HTTP test, the application data was not readable.
 
-```text
-http_plaintext.pcap
-```
+### 2.5 HTTP and HTTPS Comparison
 
-The capture was examined in Wireshark using:
-
-```text
-http
-```
-
-The analysis demonstrated that HTTP form data, including the simulated login values, could be inspected in readable plaintext.
-
-This illustrated the security risk associated with transmitting authentication information over unencrypted HTTP connections. ⚠️
-
-## 🔒 2.4 HTTPS Encrypted Authentication Test
-
-A corresponding HTTPS authentication test was conducted using a temporary local HTTPS service on:
-
-```text
-127.0.0.1:8443
-```
-
-A self-signed certificate was used for the controlled test environment.
-
-A simulated login request was submitted while the traffic was captured.
-
-The resulting capture was saved as:
-
-```text
-https_encrypted.pcap
-```
-
-The capture was examined in Wireshark to identify TLS communication and encrypted application traffic.
-
-Unlike the HTTP test, the application data was not displayed as readable plaintext in the packet capture.
-
-## ⚖️ 2.5 HTTP and HTTPS Comparison
-
-| Feature | 🔓 HTTP | 🔒 HTTPS |
+| Feature | HTTP | HTTPS |
 |---|---|---|
 | Transport protection | No TLS encryption | TLS encryption |
-| Application data visibility | Readable in plaintext | Encrypted application data |
-| Authentication data exposure | Can be exposed during transmission | Protected by TLS when correctly configured |
+| Application data visibility | Readable in plaintext | Encrypted |
+| Authentication data exposure | Can be exposed in transit | Protected by TLS when correctly configured |
 | Default port | 80 | 443 |
-| Security | Not suitable for transmitting sensitive information without additional protection | Provides encrypted transport |
+| Security | Not suitable for sensitive information without additional protection | Provides encrypted transport |
 
-The two controlled tests demonstrated why HTTPS should be used when transmitting authentication information and other sensitive application data.
+### 2.6 Outcome
 
-## 🏁 2.6 Stage 2 Outcome
+This stage demonstrated TCP communication, SSH session establishment and why HTTPS should be used for authentication and other sensitive data. PCAP files, packet summaries and payload inspection results were retained as evidence.
 
-The packet capture and protocol analysis stage demonstrated TCP communication, SSH session establishment and the difference between plaintext HTTP traffic and encrypted HTTPS traffic.
-
-The PCAP files were retained in the repository as supporting evidence.
-
-**📂 Evidence:** `stage2/` and `stage3/http-auth-lab/`
+📂 **Evidence:** [`stage2/`](stage2/) and [`stage3/http-auth-lab/`](stage3/http-auth-lab/)
 
 ---
 
-# 🔥 Stage 3: Host-Based Firewall Hardening, Validation and Network Investigation
+## 🔥 Stage 3: Firewall Hardening, Validation and Investigation
 
-## 🎯 3.1 Objective
+### 3.1 Objective
 
-The third stage focused on securing the Azure Ubuntu server through host-based firewall configuration, SSH protection, Azure network access restrictions and controlled firewall validation.
+Secure the server through host firewall configuration, SSH protection, Azure network restrictions and controlled validation, and investigate the open port 587 result.
 
-Additional investigation was performed to understand the externally reported open TCP port 587.
-
-## 🧱 3.2 Initial Firewall Assessment
-
-The initial UFW status was checked on the Azure Ubuntu server using:
+### 3.2 Initial Firewall Assessment
 
 ```bash
 sudo ufw status verbose
 ```
 
-The firewall was initially inactive.
+The firewall was initially **inactive**.
 
-The server's hostname, date and firewall status were also checked to establish that the configuration and verification were performed on the intended Azure Ubuntu environment.
+During the December 8 baseline test, UFW was temporarily disabled to compare external scan results while the Azure NSG remained active. UFW was then re-enabled and its final configuration verified.
 
-## 🛠️ 3.3 UFW Firewall Configuration
-
-UFW was configured to apply a default-deny inbound policy while permitting outgoing connections.
-
-The following commands were used:
+### 3.3 UFW Configuration
 
 ```bash
-# Set default incoming policy
 sudo ufw default deny incoming
-
-# Set default outgoing policy
 sudo ufw default allow outgoing
-
-# Configure SSH rate limiting
+sudo ufw default deny routed
+sudo ufw --force delete allow 80/tcp
 sudo ufw limit 22/tcp
-
-# Enable the firewall
-sudo ufw enable
-```
-
-The earlier unrestricted HTTP allowance and duplicate SSH allowance were removed during configuration review. 🧹
-
-The final configuration retained SSH rate limiting rather than maintaining a separate unrestricted TCP port 22 allowance.
-
-## ⏱️ 3.4 SSH Rate Limiting
-
-SSH rate limiting was configured to reduce the risk of repeated connection attempts and automated brute-force activity against the remote administration service.
-
-The command used was:
-
-```bash
-sudo ufw limit 22/tcp
-```
-
-This applies UFW's rate-limiting action to incoming SSH connections on TCP port 22.
-
-The configuration was verified using:
-
-```bash
+sudo ufw --force enable
 sudo ufw status verbose
 ```
 
-The numbered firewall rules were also inspected using:
+The earlier unrestricted HTTP and SSH allowances were removed during configuration review.
 
-```bash
-sudo ufw status numbered
-```
+### 3.4 SSH Rate Limiting
 
-The SSH rule was checked for the `LIMIT` action rather than a general `ALLOW` action.
+`sudo ufw limit 22/tcp` was applied to reduce the risk of repeated connection attempts and automated brute-force activity.
 
-Where IPv4 and IPv6 rules are enabled, the corresponding entries should reflect the configured rate-limiting policy.
+The final status showed:
 
-## ☁️ 3.5 Azure Network Security Group SSH Restriction
+- Default incoming policy: **Deny**
+- Default outgoing policy: **Allow**
+- Default routed policy: **Deny**
+- TCP port 22: **LIMIT IN** (IPv4 and IPv6)
+- No inbound HTTP port 80 allowance
 
-In addition to the host-based UFW configuration, the Azure Network Security Group (NSG) was updated to restrict inbound SSH access.
+### 3.5 Azure NSG SSH Restriction
 
-The inbound SSH security rule was restricted to the administrator's authorized public IP address rather than allowing SSH connections from any internet source.
+Azure NSG rules were reviewed and SSH access was restricted at the network level.
 
-This provides an additional network-level access control layer before traffic reaches the virtual machine.
-
-The two controls serve complementary purposes:
-
-- **☁️ Azure NSG restriction:** Limits the source IP addresses permitted to access SSH.
-- **⏱️ UFW rate limiting:** Limits repeated SSH connection attempts at the host firewall level.
-
-Together, these measures provide layered protection for remote SSH administration. 🔐
-<img width="1366" height="728" alt="image" src="https://github.com/user-attachments/assets/5d2ff9b6-ef65-420b-8de2-45e8951c95e4" />
-
-
-## 📋 3.6 Final Firewall Policy
-
-The final UFW configuration follows these policies:
-
-| Traffic or Service | Final Policy |
+| Control | Purpose |
 |---|---|
-| ⬇️ Incoming connections | 🚫 Denied by default |
-| ⬆️ Outgoing connections | ✅ Allowed by default |
-| 🔐 SSH (TCP 22) | ⏱️ Rate limited |
-| 🌍 HTTP (TCP 80) | 🚫 No inbound UFW allowance |
-| 🖥️ XRDP (TCP 3389) | 🚫 No inbound UFW allowance |
-| 🌐 Other unsolicited inbound traffic | 🚫 Denied by default |
+| Azure NSG restriction | Controls which source addresses can reach SSH through the Azure network boundary |
+| UFW rate limiting | Rate limits incoming SSH connections at the host firewall |
 
-Although Apache and XRDP were identified as listening services locally, their presence as local listeners does not automatically mean that external connections are permitted.
+Together, these provide layered protection for remote administration.
 
-The firewall policy determines whether unsolicited inbound traffic is allowed through UFW.
+### 3.6 Final Firewall Policy
 
-## 🧪 3.7 Firewall Validation Using a Network Namespace
+| Traffic or service | Final policy |
+|---|---|
+| Incoming connections | Denied by default |
+| Outgoing connections | Allowed by default |
+| Routed traffic | Denied by default |
+| SSH (TCP 22) | Rate limited |
+| HTTP (TCP 80) | No inbound UFW allowance |
+| XRDP (TCP 3389) | No inbound UFW allowance |
+| Other unsolicited inbound traffic | Denied by default |
 
-The initial external Nmap scans did not clearly demonstrate the effect of the UFW changes because external network filtering could influence the scan results.
+Apache and XRDP were listening locally, but that does not mean external connections are permitted. The firewall policy and Azure network controls determine whether traffic can reach them.
 
-To provide a controlled validation of the host firewall, a temporary network namespace was created on the Azure Ubuntu server.
+### 3.7 Firewall Validation Using a Network Namespace
 
-The test used:
+External scans did not clearly show the effect of UFW because external filtering could influence the results. A temporary network namespace was therefore created on the server.
 
 | Component | Address |
 |---|---|
-| 🖧 Host-side virtual interface | 10.10.10.1/24 |
-| 🔍 Scanner namespace interface | 10.10.10.2/24 |
-| 🎯 Test service | TCP port 8000 |
+| Host-side virtual interface | `10.10.10.1/24` |
+| Scanner namespace interface | `10.10.10.2/24` |
+| Test service | TCP port 8000 |
 
-Connectivity between the host and scanner namespace was verified before testing.
+Connectivity was verified, and a temporary TCP service was started on port 8000.
 
-A temporary TCP service was then made available on port 8000.
-
-**✅ Test 1: Firewall Allow Rule Active**
-
-A temporary UFW rule was added:
+**Test 1: Allow rule active**
 
 ```bash
 sudo ufw allow from 10.10.10.2 to any port 8000 proto tcp
 ```
 
-A scan was performed from the scanner namespace.
+**Test 2: Allow rule removed**
 
-The result identified TCP port 8000 as open.
+The temporary rule was removed and the same Nmap scan repeated from the namespace.
 
-**🚫 Test 2: Firewall Allow Rule Removed**
+### 3.8 Validation Results
 
-The temporary allow rule was removed.
-
-The same Nmap scan was performed again from the scanner namespace.
-
-This time, TCP port 8000 was reported as filtered.
-
-## 📊 3.8 Firewall Validation Results
-
-| Test Condition | Nmap Result |
+| Test condition | Nmap result |
 |---|---|
-| ✅ Temporary UFW allow rule active | 🟢 Port 8000 open |
-| 🚫 Temporary UFW allow rule removed | 🟡 Port 8000 filtered |
+| Temporary allow rule active | Port 8000 **open** |
+| Temporary allow rule removed | Port 8000 **filtered** |
 
-This controlled test demonstrated that changing the host firewall rule directly affected the accessibility of the test service.
+This directly demonstrates that UFW was actively filtering traffic on the server.
 
-The results provide evidence that UFW was actively filtering traffic on the Azure Ubuntu server.
+📂 **Evidence:** [`nmap_before_ufw.txt`](stage3/nmap_before_ufw.txt), [`nmap_after_ufw.txt`](stage3/nmap_after_ufw.txt)
 
-**📂 Supporting evidence:**
-- `nmap_before_ufw.txt`
-- `nmap_after_ufw.txt`
+### 3.9 Docker and Firewall Considerations
 
-## 🐳 3.9 Docker and Firewall Considerations
+Docker publishes container ports through its own iptables NAT and forwarding rules, so traffic to published ports may not be handled by the normal UFW INPUT rules. The `DOCKER-USER` chain lets administrators filter forwarded Docker traffic before Docker's own forwarding rules are evaluated.
 
-Docker can publish container ports through its own iptables NAT and forwarding rules.
+The service snapshot showed a DVWA container in an exited state, with no active published port mapping.
 
-Depending on the configuration, traffic directed to published Docker container ports may not be handled by the normal UFW INPUT rules in the same way as traffic directed to host services.
+This behaviour is an important consideration when securing Linux servers that run Docker containers.
 
-The `DOCKER-USER` chain provides a location for administrators to apply custom filtering rules to forwarded Docker traffic before Docker's subsequent forwarding rules are evaluated.
+### 3.10 Investigation of TCP Port 587
 
-This is an important consideration when securing Linux servers that run Docker containers because UFW rules alone may not provide complete control over all published container ports. ⚠️
+Nmap repeatedly reported TCP port 587 as open, but no local listening process was found.
 
-Docker-related networking and firewall behaviour were considered during the assessment's service and port investigation.
+#### Investigation Steps
 
-## 🕵️ 3.10 Investigation of TCP Port 587
-
-During external reconnaissance, Nmap repeatedly reported TCP port 587 as open.
-
-However, local service verification did not identify a listening process on that port.
-
-A further investigation was conducted to understand the discrepancy.
-
-### 🔎 Investigation Steps
-
-**1. 🔌 Local listening service verification**
+**1. Local listening services**
 
 ```bash
 sudo ss -lntp
 ```
 
-The output did not identify a local service listening on TCP port 587.
+No service was listening on TCP port 587.
 
-**2. 🐳 Docker container and port mapping inspection**
+**2. Docker containers and port mappings**
 
 ```bash
 sudo docker ps --format "table {{.Names}}\t{{.Ports}}"
 ```
 
-No running Docker container or published container port mapping explaining TCP port 587 was identified.
+No running container or published mapping explaining port 587 was identified. The stopped DVWA container showed no port 587 mapping.
 
-**3. 🔀 iptables NAT inspection**
+**3. iptables NAT rules**
 
 ```bash
 sudo iptables -t nat -L -n -v
 ```
 
-The inspection identified Docker-related NAT configuration but did not reveal a visible port-specific forwarding rule explaining TCP port 587.
+Docker-related NAT configuration was present, with no visible port-specific rule for 587.
 
-**4. ☁️ Azure NSG inspection**
+**4. Azure NSG**: No explicit inbound allow rule for TCP port 587 was identified.
 
-The Azure NSG inbound rules were reviewed.
+**5. Public IP and Load Balancer**: The public IP belonged to the virtual machine, and no associated Load Balancer explained the result.
 
-The rules included:
-- An SSH inbound rule for TCP port 22.
-- The default Azure virtual network inbound rule.
-- The Azure Load Balancer inbound rule.
-- The default deny-all inbound rule.
+**6. Packet capture on the server**: tcpdump was run during external scans. No matching packet details were displayed on the primary interface during the observed test windows.
 
-No explicit inbound NSG allow rule for TCP port 587 was identified.
+**7. Additional external tests**
 
-**5. ⚖️ Public IP and Load Balancer association review**
+- From a separate client network (phone hotspot), Nmap still reported port 587 as open.
+- A scan against an unrelated host did not show the same result.
+- The Kali capture recorded SYN packets sent to the Azure public IP and SYN-ACK responses from that address. This confirms responses were received, but not which component generated them.
 
-The public IP association was checked and confirmed to belong to the virtual machine.
+#### Findings
 
-No Load Balancer association was identified that explained the external port 587 result.
-
-**6. 📦 Network packet capture**
-
-Traffic involving TCP port 587 was monitored using tcpdump.
-
-The following commands were used during the investigation:
-
-```bash
-sudo tcpdump -ni any -s 0 -w ~/port587_investigation.pcap 'tcp port 587'
-```
-
-A focused capture was also performed on the primary network interface:
-
-```bash
-sudo tcpdump -ni eth0 -vvv 'tcp port 587'
-```
-
-External Nmap scans were initiated during the observation periods.
-
-The packet capture did not establish the source of the externally observed TCP 587 response. No matching packet details were displayed on the primary interface during the observed test windows.
-
-### 📊 Port 587 Investigation Findings
-
-| Investigation Area | Finding |
+| Investigation area | Finding |
 |---|---|
-| 🗺️ External Nmap scan | TCP port 587 repeatedly reported open |
-| 🔌 Local listening services | No listener identified |
-| 🐳 Docker containers | No relevant running container or published port mapping identified |
-| 🔀 iptables NAT | No visible port-specific forwarding rule identified |
-| ☁️ Azure NSG | No explicit inbound allow rule for port 587 identified |
-| ⚖️ Load Balancer | No associated Load Balancer identified |
-| 📦 Packet capture | Source of the external response not established |
+| External Nmap scan | Port 587 repeatedly reported open |
+| Separate client network | Port 587 also reported open |
+| Local listening services | No listener identified |
+| Docker | No relevant running container or published mapping |
+| iptables NAT | No visible port-specific forwarding rule |
+| Azure NSG | No explicit inbound allow rule |
+| Load Balancer | None associated |
+| Packet capture | Source of the response not established |
 
-### ❓ Investigation Conclusion
+#### Conclusion
 
-The investigation identified a discrepancy between the external Nmap results and the services and network configuration visible on the Ubuntu server.
+The source of the externally observed response **remains unidentified**. This is documented as an unresolved network observation, not as confirmation of a running SMTP service or proof of a specific vulnerability.
 
-Although external scans repeatedly reported TCP port 587 as open, the investigation did not identify a corresponding local listener, Docker port mapping, visible port-specific NAT rule or explicit Azure NSG allow rule.
+### 3.11 Running Services and Information Disclosure
 
-The source of the externally observed response therefore remains unidentified.
+A later snapshot was collected on **December 8, 2026, at 04:42 UTC**:
 
-The finding is documented as an unresolved network observation. It is not treated as confirmation that an SMTP service is running on the server or as proof of a specific vulnerability.
+- OpenSSH listening on TCP port 22.
+- Apache listening on TCP port 80.
+- XRDP listening on TCP port 3389.
+- CUPS bound to localhost on TCP port 631.
+- Docker and containerd running.
+- A DVWA container in an exited state.
+- No local TCP listener on port 587.
+
+The SSH banner exchange also disclosed the OpenSSH version, which can help an observer identify software for further investigation.
+
+**Possible mitigations:**
+
+- Keep exposed services and operating system packages updated.
+- Disable unnecessary services.
+- Restrict management services to trusted source addresses.
+- Avoid unnecessary service banner exposure where supported.
+- Review firewall and cloud network security rules regularly.
+- Monitor unexpected external port responses.
+
+> The version information is service identification evidence, not proof that the software is vulnerable.
+
+📂 **Evidence:** [`running_services_updated.txt`](stage3/running_services_updated.txt)
+
+### 3.12 Outcome
+
+This stage established a default-deny inbound policy, retained outbound connectivity, applied SSH rate limiting and used Azure network restrictions as an additional layer. The namespace test demonstrated the effect of UFW rules, and the port 587 discrepancy was documented as unresolved.
+
+📂 **Evidence:** [`stage3/`](stage3/)
 
 ---
 
-# 📁 Repository Structure
+## 📁 Repository Structure
 
 ```text
 Bincom-Network-Security-Lab/
@@ -511,25 +405,44 @@ Bincom-Network-Security-Lab/
 │
 ├── stage2/
 │   ├── azure_traffic.pcap
-│   └── post-hardening_scan.txt
+│   └── post_hardening_scan.txt
 │
 ├── stage3/
 │   ├── http-auth-lab/
 │   │   ├── http_plaintext.pcap
-│   │   └── https_encrypted.pcap
+│   │   ├── http_plaintext_payload.txt
+│   │   ├── http_plaintext_tcpdump.txt
+│   │   ├── https_encrypted.pcap
+│   │   ├── https_encrypted_payload.txt
+│   │   └── https_encrypted_tcpdump.txt
 │   │
 │   ├── evidence_notes.md
 │   ├── harden_ufw.sh
 │   ├── nmap_after_ufw.txt
 │   ├── nmap_before_ufw.txt
+│   ├── port587_hotspot_test.txt
+│   ├── port587_kali_capture.pcap
+│   ├── port587_kali_capture_summary.txt
+│   ├── port587_unrelated_host_test.txt
+│   ├── running_services_updated.txt
 │   ├── service_version_scan.txt
-│   └── ssh_rate_limit_evidence.txt
+│   ├── ssh_rate_limit_evidence.txt
+│   ├── targeted_scan_after_hardening.txt
+│   ├── targeted_scan_before_hardening.txt
+│   ├── ufw_after_hardening.txt
+│   ├── ufw_before_hardening.txt
+│   └── ufw_evidence_notes.md
 │
 ├── NETWORK SECURITY ONBOARDING REPORT.pdf
-├── README.md
-└── Running services
+└── README.md
 ```
 
-# 🏁 Conclusion
+---
 
-The assessment covered network reconnaissance, packet analysis, firewall hardening and security validation on an Azure Ubuntu server. UFW was configured, SSH protections were implemented, and firewall behaviour was validated through controlled testing. The findings and supporting evidence are documented in this repository.
+## 🏁 Conclusion
+
+The assessment covered network reconnaissance, packet analysis, firewall hardening and security validation on an Azure Ubuntu server.
+
+UFW was configured with a default-deny inbound policy and SSH rate limiting, and Azure network security restrictions were reviewed. A network namespace test demonstrated the effect of firewall rules on port accessibility. The packet captures showed the difference between plaintext HTTP and encrypted HTTPS, and the TCP port 587 result remains an unresolved external observation.
+
+---
