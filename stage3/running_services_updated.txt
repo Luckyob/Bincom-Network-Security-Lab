@@ -1,0 +1,278 @@
+RUNNING SERVICES AND LISTENING PORTS
+Capture date: Tue Dec  8 04:42:25 UTC 2026
+
+=== Listening sockets ===
+Netid State  Recv-Q Send-Q   Local Address:Port  Peer Address:PortProcess                                                                                     
+udp   UNCONN 0      0           127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=956296,fd=16))                                               
+udp   UNCONN 0      0        127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=956296,fd=14))                                               
+udp   UNCONN 0      0      172.16.0.4%eth0:68         0.0.0.0:*    users:(("systemd-network",pid=956352,fd=22))                                               
+udp   UNCONN 0      0              0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=956807,fd=12))                                                  
+udp   UNCONN 0      0            127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=841,fd=6))                                                           
+udp   UNCONN 0      0              0.0.0.0:42844      0.0.0.0:*    users:(("avahi-daemon",pid=956807,fd=14))                                                  
+udp   UNCONN 0      0                 [::]:42597         [::]:*    users:(("avahi-daemon",pid=956807,fd=15))                                                  
+udp   UNCONN 0      0                 [::]:5353          [::]:*    users:(("avahi-daemon",pid=956807,fd=13))                                                  
+udp   UNCONN 0      0                [::1]:323           [::]:*    users:(("chronyd",pid=841,fd=7))                                                           
+tcp   LISTEN 0      4096           0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=956324,fd=3),("systemd",pid=1,fd=247))                                  
+tcp   LISTEN 0      10           127.0.0.1:28130      0.0.0.0:*    users:(("mdsd",pid=1035467,fd=1368))                                                       
+tcp   LISTEN 0      4096         127.0.0.1:12563      0.0.0.0:*    users:(("amacoreagent",pid=738,fd=10))                                                     
+tcp   LISTEN 0      4096         127.0.0.1:42357      0.0.0.0:*    users:(("containerd",pid=795,fd=14))                                                       
+tcp   LISTEN 0      10           127.0.0.1:28330      0.0.0.0:*    users:(("mdsd",pid=1035467,fd=1381))                                                       
+tcp   LISTEN 0      4096         127.0.0.1:13005      0.0.0.0:*    users:(("amacoreagent",pid=738,fd=11))                                                     
+tcp   LISTEN 0      4096     127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=956296,fd=15))                                               
+tcp   LISTEN 0      10           127.0.0.1:28230      0.0.0.0:*    users:(("mdsd",pid=1035467,fd=1372))                                                       
+tcp   LISTEN 0      4096         127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=981229,fd=7))                                                          
+tcp   LISTEN 0      4096        127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=956296,fd=17))                                               
+tcp   LISTEN 0      4096              [::]:22            [::]:*    users:(("sshd",pid=956324,fd=4),("systemd",pid=1,fd=250))                                  
+tcp   LISTEN 0      511                  *:80               *:*    users:(("apache2",pid=956396,fd=4),("apache2",pid=956395,fd=4),("apache2",pid=956393,fd=4))
+tcp   LISTEN 0      2                [::1]:3350          [::]:*    users:(("xrdp-sesman",pid=956345,fd=11))                                                   
+tcp   LISTEN 0      2                    *:3389             *:*    users:(("xrdp",pid=956364,fd=11))                                                          
+tcp   LISTEN 0      4096             [::1]:631           [::]:*    users:(("cupsd",pid=981229,fd=6))                                                          
+
+=== Running services ===
+  UNIT                               LOAD   ACTIVE SUB     DESCRIPTION
+  apache2.service                    loaded active running The Apache HTTP Server
+  avahi-daemon.service               loaded active running Avahi mDNS/DNS-SD Stack
+  azuremonitor-agentlauncher.service loaded active running Azure Monitor Agent Launcher daemon (on systemd)
+  azuremonitor-astextension.service  loaded active running Azure Monitor Agent AST extension daemon (on systemd)
+  azuremonitor-coreagent.service     loaded active running Azure Monitor Agent CoreAgent daemon (on systemd)
+  azuremonitoragent.service          loaded active running Azure Monitor Agent daemon (on systemd)
+  chrony.service                     loaded active running chrony, an NTP client/server
+  containerd.service                 loaded active running containerd container runtime
+  cron.service                       loaded active running Regular background program processing daemon
+  cups.service                       loaded active running CUPS Scheduler
+  dbus.service                       loaded active running D-Bus System Message Bus
+  docker.service                     loaded active running Docker Application Container Engine
+  fwupd.service                      loaded active running Firmware update daemon
+  getty@tty1.service                 loaded active running Getty on tty1
+  hv-kvp-daemon.service              loaded active running Hyper-V KVP Protocol Daemon
+  metrics-extension.service          loaded active running Metrics Extension service for Linux Agent metrics sourcing
+  multipathd.service                 loaded active running Device-Mapper Multipath Device Controller
+  networkd-dispatcher.service        loaded active running Dispatcher daemon for systemd-networkd
+  polkit.service                     loaded active running Authorization Manager
+  rsyslog.service                    loaded active running System Logging Service
+  rtkit-daemon.service               loaded active running RealtimeKit Scheduling Policy Service
+  serial-getty@ttyS0.service         loaded active running Serial Getty on ttyS0
+  ssh.service                        loaded active running OpenBSD Secure Shell server
+  systemd-journald.service           loaded active running Journal Service
+  systemd-logind.service             loaded active running User Login Management
+  systemd-networkd.service           loaded active running Network Configuration
+  systemd-resolved.service           loaded active running Network Name Resolution
+  systemd-udevd.service              loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service                    loaded active running Disk Manager
+  unattended-upgrades.service        loaded active running Unattended Upgrades Shutdown
+  upower.service                     loaded active running Daemon for power management
+  user@1004.service                  loaded active running User Manager for UID 1004
+  walinuxagent.service               loaded active running Azure Linux Agent
+  xrdp-sesman.service                loaded active running xrdp session manager
+  xrdp.service                       loaded active running xrdp daemon
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+35 loaded units listed.
+
+=== Docker containers ===
+CONTAINER ID   IMAGE                  COMMAND      CREATED       STATUS                     PORTS     NAMES
+46b68309edeb   vulnerables/web-dvwa   "/main.sh"   6 weeks ago   Exited (137) 3 weeks ago             dvwa
+
+=== Docker-related iptables rules ===
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+  11M 2965M ufw-before-logging-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+  11M 2965M ufw-before-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 4048  843K ufw-after-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 4048  843K ufw-after-logging-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 4048  843K ufw-reject-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+ 4048  843K ufw-track-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DOCKER-USER  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 DOCKER-FORWARD  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ufw-before-logging-forward  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ufw-before-forward  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ufw-after-forward  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ufw-after-logging-forward  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ufw-reject-forward  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ufw-track-forward  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+  12M 8958M ufw-before-logging-output  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+  12M 8958M ufw-before-output  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+1553K  102M ufw-after-output  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+1553K  102M ufw-after-logging-output  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+1553K  102M ufw-reject-output  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+1553K  102M ufw-track-output  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain DOCKER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DROP       0    --  !docker0 docker0  0.0.0.0/0            0.0.0.0/0           
+
+Chain DOCKER-BRIDGE (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DOCKER     0    --  *      docker0  0.0.0.0/0            0.0.0.0/0           
+
+Chain DOCKER-CT (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     0    --  *      docker0  0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+
+Chain DOCKER-FORWARD (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DOCKER-CT  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 DOCKER-INTERNAL  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 DOCKER-BRIDGE  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ACCEPT     0    --  docker0 *       0.0.0.0/0            0.0.0.0/0           
+
+Chain DOCKER-INTERNAL (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain DOCKER-USER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-after-forward (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-after-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ufw-skip-to-policy-input  17   --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:137
+    0     0 ufw-skip-to-policy-input  17   --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:138
+    0     0 ufw-skip-to-policy-input  6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:139
+    0     0 ufw-skip-to-policy-input  6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:445
+    0     0 ufw-skip-to-policy-input  17   --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:67
+    0     0 ufw-skip-to-policy-input  17   --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:68
+    0     0 ufw-skip-to-policy-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0            ADDRTYPE match dst-type BROADCAST
+
+Chain ufw-after-logging-forward (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 3/min burst 10 LOG flags 0 level 4 prefix "[UFW BLOCK] "
+
+Chain ufw-after-logging-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 3/min burst 10 LOG flags 0 level 4 prefix "[UFW BLOCK] "
+
+Chain ufw-after-logging-output (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-after-output (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-before-forward (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 3
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 11
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 12
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 8
+    0     0 ufw-user-forward  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-before-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+  442 87856 ACCEPT     0    --  lo     *       0.0.0.0/0            0.0.0.0/0           
+39082 7504K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+   34  2448 ufw-logging-deny  0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+   34  2448 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 3
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 11
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 12
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 8
+    0     0 ACCEPT     17   --  *      *       0.0.0.0/0            0.0.0.0/0            udp spt:67 dpt:68
+    1    52 ufw-not-local  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+    0     0 ACCEPT     17   --  *      *       0.0.0.0/0            224.0.0.251          udp dpt:5353
+    0     0 ACCEPT     17   --  *      *       0.0.0.0/0            239.255.255.250      udp dpt:1900
+    1    52 ufw-user-input  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-before-logging-forward (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-before-logging-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-before-logging-output (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-before-output (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+  442 87856 ACCEPT     0    --  *      lo      0.0.0.0/0            0.0.0.0/0           
+35813   52M ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+ 7133  444K ufw-user-output  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-logging-allow (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 3/min burst 10 LOG flags 0 level 4 prefix "[UFW ALLOW] "
+
+Chain ufw-logging-deny (2 references)
+ pkts bytes target     prot opt in     out     source               destination         
+   34  2448 RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID limit: avg 3/min burst 10
+    0     0 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 3/min burst 10 LOG flags 0 level 4 prefix "[UFW BLOCK] "
+
+Chain ufw-not-local (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    1    52 RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ADDRTYPE match dst-type LOCAL
+    0     0 RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ADDRTYPE match dst-type MULTICAST
+    0     0 RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ADDRTYPE match dst-type BROADCAST
+    0     0 ufw-logging-deny  0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 3/min burst 10
+    0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-reject-forward (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-reject-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-reject-output (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-skip-to-policy-forward (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-skip-to-policy-input (7 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-skip-to-policy-output (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-track-forward (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-track-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-track-output (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+ 6815  409K ACCEPT     6    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate NEW
+  318 35415 ACCEPT     17   --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate NEW
+
+Chain ufw-user-forward (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-user-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    1    52            6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22 ctstate NEW recent: SET name: DEFAULT side: source mask: 255.255.255.255 /* 'dapp_OpenSSH' */
+    0     0 ufw-user-limit  6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22 ctstate NEW recent: UPDATE seconds: 30 hit_count: 6 name: DEFAULT side: source mask: 255.255.255.255 /* 'dapp_OpenSSH' */
+    1    52 ufw-user-limit-accept  6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22 /* 'dapp_OpenSSH' */
+
+Chain ufw-user-limit (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 3/min burst 5 LOG flags 0 level 4 prefix "[UFW LIMIT BLOCK] "
+    0     0 REJECT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            reject-with icmp-port-unreachable
+
+Chain ufw-user-limit-accept (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    1    52 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain ufw-user-logging-forward (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-user-logging-input (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-user-logging-output (0 references)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain ufw-user-output (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
