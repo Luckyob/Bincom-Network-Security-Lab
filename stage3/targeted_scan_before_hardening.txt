@@ -1,0 +1,11 @@
+# Nmap 7.99 scan initiated Tue Dec  8 03:16:19 2026 as: /usr/lib/nmap/nmap -sS -Pn -p 22,80,3389,587 --reason -oN stage3/targeted_scan_before_hardening.txt 74.152.48.61
+Nmap scan report for 74.152.48.61
+Host is up, received user-set (0.061s latency).
+
+PORT     STATE    SERVICE       REASON
+22/tcp   open     ssh           syn-ack ttl 64
+80/tcp   filtered http          no-response
+587/tcp  open     submission    syn-ack ttl 64
+3389/tcp filtered ms-wbt-server no-response
+
+# Nmap done at Tue Dec  8 03:16:21 2026 -- 1 IP address (1 host up) scanned in 2.48 seconds

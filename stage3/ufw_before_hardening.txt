@@ -1,0 +1,3 @@
+Status: inactive
+
+Note: UFW was temporarily disabled during the baseline firewall test on the Azure Ubuntu VM. The Azure Network Security Group remained active during this test.

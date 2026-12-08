@@ -1,0 +1,11 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp (OpenSSH)           LIMIT IN    Anywhere
+22/tcp (OpenSSH (v6))      LIMIT IN    Anywhere (v6)
+
+Note: This file is a manual transcription of the final UFW status output captured on the Azure Ubuntu VM on December 8, 2026.
